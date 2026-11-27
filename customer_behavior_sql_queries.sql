@@ -86,4 +86,43 @@ SELECT
 FROM customer
 GROUP BY age_group
 ORDER BY total_revenue desc;
+-- 1. Average purchase amount
+SELECT AVG(purchase_amount) AS average_purchase
+FROM customer_behavior;
 
+-- 2. Most purchased items
+SELECT item_purchased, COUNT(*) AS total_purchases
+FROM customer_behavior
+GROUP BY item_purchased
+ORDER BY total_purchases DESC
+LIMIT 10;
+
+-- 3. Purchases by category
+SELECT category,
+       COUNT(*) AS total_purchases,
+       ROUND(AVG(purchase_amount), 2) AS average_amount
+FROM customer_behavior
+GROUP BY category
+ORDER BY total_purchases DESC;
+
+-- 4. Subscription status analysis
+SELECT subscription_status,
+       COUNT(*) AS total_customers,
+       ROUND(AVG(purchase_amount), 2) AS average_purchase
+FROM customer_behavior
+GROUP BY subscription_status;
+
+-- 5. Sales by season
+SELECT season,
+       COUNT(*) AS total_purchases,
+       ROUND(SUM(purchase_amount), 2) AS total_revenue
+FROM customer_behavior
+GROUP BY season
+ORDER BY total_revenue DESC;
+
+-- 6. Discount impact
+SELECT discount_applied,
+       COUNT(*) AS total_purchases,
+       ROUND(AVG(purchase_amount), 2) AS average_purchase
+FROM customer_behavior
+GROUP BY discount_applied;
